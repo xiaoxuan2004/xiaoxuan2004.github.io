@@ -4,3 +4,26 @@
 @media(max-width:850px){.wrap{width:calc(100% - 36px)}.hero{padding-top:40px}.hero-grid{grid-template-columns:1fr;gap:20px}.study-note{max-width:620px}.section-head{grid-template-columns:1fr;gap:8px}.nav .wrap{gap:18px;min-height:66px}.navlinks{gap:17px}.pipeline{grid-template-columns:repeat(2,1fr)}.study-facts>div{padding:0 12px}.metric{padding:18px}.two-col{gap:14px}.resource-grid{grid-template-columns:1fr}.figure .zoom{padding:10px 7px 0}}
 @media(max-width:560px){body{font-size:15px}.nav .wrap{display:block;padding:10px 0}.navlinks{margin-top:6px;font-size:11px}.hero{padding-top:28px}h1{font-size:31px}h2{font-size:25px}.hero-grid{gap:15px}.lead{font-size:16px}.study-facts{grid-template-columns:repeat(2,1fr);row-gap:20px}.study-facts>div:nth-child(3){padding-left:0}.study-facts>div:nth-child(2){border:0}.finding{padding:18px}.metric-grid{gap:8px}.metric{padding:14px 10px}.metric .value{font-size:30px}.metric .ci{font-size:10px}.two-col{grid-template-columns:1fr}.outcomes{grid-template-columns:repeat(2,1fr)}.interactive{padding:17px}.chart-head{align-items:flex-start}.chart-head h3{font-size:15px}.data-table{font-size:12px}.data-table td,.data-table th{padding:10px 12px}.footer{display:block}.pipeline{gap:10px}.pipeline article{padding:14px}section{padding:35px 0}.figure figcaption{padding:12px}.formula{font-size:11px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+/* Keep headings, tables and charts inside the expanded comparison. */
+.hero-grid>*,.section-head>*,.pipeline>*,.metric-grid>*,.two-col>*,.outcomes>*,.resource-grid>*{min-width:0}
+main,section,.disclosure,.inside,.interactive,.experiment-body{min-width:0}
+.experiment{max-width:100%}
+.experiment>.experiment-body{padding:clamp(18px,2.6vw,32px);min-width:0}
+.experiment[open]>summary{margin-bottom:0}
+.experiment-body>p:first-child{margin-bottom:24px}
+.experiment-body>section:last-child{border-bottom:0;padding-bottom:0}
+.experiment-body h2{letter-spacing:normal;overflow-wrap:anywhere}
+.experiment-body p,.experiment-body a,.pipeline p,.study-note p{overflow-wrap:anywhere}
+.table-wrap{width:100%;max-width:100%;min-width:0;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch}
+.chart-shell{margin:0;min-width:0}
+.chart-shell svg{max-width:100%}
+.chart-head{flex-wrap:wrap}
+@media(max-width:560px){
+.experiment>summary{padding:16px 18px;line-height:1.7}
+.experiment>.experiment-body{padding:18px}
+.experiment-body .pipeline{grid-template-columns:1fr}
+.experiment-body .section-head{gap:12px}
+.experiment-body h2{font-size:24px}
+.experiment-body .data-table td,.experiment-body .data-table th{padding:10px 12px}
+}
