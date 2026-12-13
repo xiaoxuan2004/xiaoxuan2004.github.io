@@ -18,3 +18,7 @@ function reset(){slider.value=window.picThresholds.reduce((best,r,i)=>Math.abs(r
 slider.max=window.picThresholds.length-1;slider.addEventListener('input',render);document.getElementById('reset').addEventListener('click',reset);
 document.querySelectorAll('[data-domain]').forEach(button=>button.addEventListener('click',()=>{domain=Number(button.dataset.domain);document.querySelectorAll('[data-domain]').forEach(b=>b.classList.toggle('active',b===button));render();}));
 reset();
+
+function revealComparison(){const target=document.getElementById(location.hash.slice(1));if(!target)return;let parent=target.closest('details');while(parent){parent.open=true;parent=parent.parentElement.closest('details');}requestAnimationFrame(()=>target.scrollIntoView({block:'start'}));}
+window.addEventListener('hashchange',revealComparison);
+if(location.hash)revealComparison();
