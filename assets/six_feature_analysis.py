@@ -2,8 +2,8 @@
 # # PIC 院内死亡预测：课程作业分析
 # 本分析承接教师的6特征示例，增加统计推断、交叉验证、缺失指示变量、
 # 随机森林、概率校准检查及bootstrap置信区间。
-# 六特征对照分析从作者CSV选取原教学字段。
-# 将data.xlsx放在本目录或data/目录。也可设置环境变量PIC_DATA_PATH指定路径。
+# 六特征对照分析从作者 CSV 选取月龄及五项实验室特征。
+# 数据位于 data/icu_first24hours.csv。
 
 # %%
 import hashlib

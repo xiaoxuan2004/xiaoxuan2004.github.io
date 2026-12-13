@@ -1,4 +1,4 @@
-"""Additional classroom exercises and validation, without changing the legacy split.
+"""Additional classroom exercises and validation, with a fixed stratified record split.
 
 Run after analysis.py; inputs are locally saved fitted models and predictions.
 All upstream metadata remain local. Public outputs contain aggregate statistics.
