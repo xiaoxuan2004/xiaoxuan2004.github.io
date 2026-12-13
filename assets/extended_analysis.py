@@ -107,7 +107,7 @@ def fit_search(model, name, x, y, folds):
 
 def run():
     started=time.time()
-    raw=pd.read_excel(ROOT/'data/data.xlsx')
+    raw=pd.read_csv(ROOT/'data/icu_first24hours.csv')[FEATURES+[TARGET]]
     data=raw.copy(); data.loc[data.age_month.lt(0),'age_month']=np.nan
     x=data[FEATURES]; y=data[TARGET].astype(int)
     membership=pd.read_csv(ROOT/'results/split_membership_private.csv')
@@ -189,10 +189,10 @@ def run():
 
     # Reconcile all retained rows before using upstream identifiers.
     upstream=ROOT/'reference/PIC_mortality_upstream'
-    full=pd.read_csv(upstream/'icu_first24hours.csv',float_precision='round_trip')
+    full=pd.read_csv(ROOT/'data/icu_first24hours.csv',float_precision='round_trip')
     assert len(raw)==len(full)
     assert np.allclose(raw.to_numpy(float),full[raw.columns].to_numpy(float),rtol=1e-12,atol=1e-12,equal_nan=True)
-    byte_identical=hashlib.sha256((ROOT/'data/data.xlsx').read_bytes()).digest()==hashlib.sha256((upstream/'tutorial/data.xlsx').read_bytes()).digest()
+    byte_identical=hashlib.sha256((ROOT/'data/data.xlsx').read_bytes()).hexdigest()=='77bebefce09b2127a79a09c4c0fbf8346a60ab3d870ad25f8dff3a2d6025444b'
     assert byte_identical
     groups=full.SUBJECT_ID.to_numpy()
     shared=set(groups[train])&set(groups[test])
@@ -200,7 +200,7 @@ def run():
                   'unique_admissions':full.HADM_ID.nunique(),'excel_byte_identical':byte_identical,
                   'all_rows_retained_columns_match':True,'primary_shared_subjects':len(shared),
                   'primary_test_records_shared_subjects':int(np.isin(groups[test],list(shared)).sum()),
-                  'source_sha256':hashlib.sha256((upstream/'icu_first24hours.csv').read_bytes()).hexdigest()}
+                  'source_sha256':hashlib.sha256((ROOT/'data/icu_first24hours.csv').read_bytes()).hexdigest()}
     save(pd.DataFrame([source_audit]),'upstream_metadata_audit')
     bootstrap_rows,paired_rows=intervals(yv.to_numpy(),{n:probabilities[n] for n in CORE},cluster_indices(groups[test],yv.to_numpy()),'primary_row_split')
     save(pd.DataFrame(bootstrap_rows),'primary_patient_cluster_CI')

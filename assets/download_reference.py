@@ -19,3 +19,4 @@ target=ROOT/'data/data.xlsx'
 if target.exists():
     assert target.read_bytes()==source.read_bytes(),'Existing data/data.xlsx differs; preserved without overwrite.'
 else:shutil.copy2(source,target)
+shutil.copy2(DEST/'icu_first24hours.csv', ROOT/'data/icu_first24hours.csv')
