@@ -35,3 +35,12 @@ main,section,.disclosure,.inside,.interactive,.experiment-body{min-width:0}
 #reproduce .resource-grid{gap:12px}
 #reproduce .resource{min-height:84px;padding:16px;font-size:14px}
 }
+
+/* Every disclosure body aligns with its summary and contains its own tables. */
+.disclosure>.inside{padding:20px;min-width:0;max-width:100%}
+.disclosure[open]>summary{margin-bottom:0}
+.disclosure>.inside>:first-child{margin-top:0}
+.disclosure>.inside>:last-child{margin-bottom:0}
+.disclosure>.inside h2,.disclosure>.inside h3{letter-spacing:normal;overflow-wrap:anywhere}
+.disclosure>.inside p{overflow-wrap:anywhere}
+@media(max-width:560px){.disclosure>.inside{padding:18px}.disclosure>summary{padding:16px 18px}}
