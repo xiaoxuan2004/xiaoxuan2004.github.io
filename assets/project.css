@@ -27,3 +27,11 @@ main,section,.disclosure,.inside,.interactive,.experiment-body{min-width:0}
 .experiment-body h2{font-size:24px}
 .experiment-body .data-table td,.experiment-body .data-table th{padding:10px 12px}
 }
+
+/* Four research resources form two equal columns. */
+#reproduce .resource-grid{grid-template-columns:repeat(2,minmax(0,1fr));margin-bottom:22px}
+#reproduce .resource{display:flex;align-items:center;min-height:88px;overflow-wrap:anywhere}
+@media(max-width:560px){
+#reproduce .resource-grid{gap:12px}
+#reproduce .resource{min-height:84px;padding:16px;font-size:14px}
+}
