@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="PIC 衍生公开汇总数据的儿童重症院内死亡风险预测，包含完整变量主分析、六特征对照、校准和患者互斥验证。"><title>PIC 院内死亡风险预测 · 肖璇</title><link rel="stylesheet" href="../assets/project.css?v=resources-2"></head><body>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="PIC 衍生公开汇总数据的儿童重症院内死亡风险预测，包含完整变量主分析、六特征对照、校准和患者互斥验证。"><title>PIC 院内死亡风险预测 · 肖璇</title><link rel="stylesheet" href="../assets/project.css?v=panels-3"></head><body>
 <a class="skip" href="#main">跳到正文</a><header class="nav"><div class="wrap"><a class="brand" href="../index.html">Xuan Xiao <span style="color:var(--teal)">/ PIC</span></a><nav class="navlinks" aria-label="项目导航"><a href="#overview">研究概览</a><a href="#full-csv">完整变量主分析</a><a href="#six-feature">六特征对照</a><a href="#reproduce">研究资料</a></nav></div></header>
 <main id="main" class="wrap"><div class="hero" id="overview"><div class="hero-grid"><div><div class="eyebrow">Clinical prediction · PIC</div><h1>儿童重症患者的<br>院内死亡风险预测</h1><p class="lead">基于PIC 衍生公开汇总数据，比较完整变量与六特征模型，并评价区分度、概率校准和患者互斥验证表现。</p><p class="byline">肖璇 · 北京大学医学部医学技术研究院</p><div class="actions"><a class="button primary" href="../assets/PIC_Mortality_report.pdf" target="_blank">阅读公开报告 ↗</a><a class="button" href="#full-csv">查看主分析 ↓</a></div></div><aside class="study-note"><span class="status">Study design</span><h2>独立评价模型表现</h2><p>模型与分类阈值依据训练集交叉验证选择。测试集只作最终评价，另以患者分组划分检验重复住院的影响。</p><p class="small">单中心内部验证，预测与重要性结果均不构成临床或因果证据。</p></aside></div></div><div class="study-facts"><div><b>13,258</b><span>住院记录</span></div><div><b>12,690</b><span>患者</span></div><div><b>780</b><span>院内死亡</span></div><div><b>386</b><span>主模型输入数</span></div></div><section id="full-csv"><div class="eyebrow">2026-12-13 · Main study</div><h2>完整变量分析</h2><p>数据来源为 icu_first24hours.csv：13,258 条住院记录，1,667 列，12,690 名患者。排除 ID、时间、结局及早期死亡标识；每个训练折内过滤高缺失及常量输入。CV 按 AP 选出的模型为 <strong>RF_missing</strong>，全训练集保留 386 个输入。随机种子 42 分层 80/20 划分和训练五折 CV 保留。</p><p>记录划分共享 160 名患者；患者互斥验证共享 0 名患者。完整变量主结果见本区，下方展示六特征对照实验。</p><h3>训练集五折 CV</h3><div class="table-wrap"><table class="dataframe data-table">
   <thead>
@@ -113,10 +113,9 @@
       <td>0.7372</td>
     </tr>
   </tbody>
-</table></div><details class="disclosure"><summary>性能区间与六特征对照</summary><div class="table-wrap"><table class="dataframe data-table">
+</table></div><details class="disclosure"><summary>性能区间与六特征对照</summary><div class="inside"><div class="table-wrap"><table class="dataframe data-table">
   <thead>
     <tr style="text-align: right;">
-      <th>metric</th>
       <th>模型</th>
       <th>AP</th>
       <th>AUROC</th>
@@ -125,56 +124,48 @@
   </thead>
   <tbody>
     <tr>
-      <th></th>
       <td>无信息基线</td>
       <td>0.059 [—]</td>
       <td>0.500 [—]</td>
       <td>0.055 [—]</td>
     </tr>
     <tr>
-      <th></th>
       <td>普通 LR</td>
       <td>0.191 [0.149, 0.255]</td>
       <td>0.761 [0.729, 0.793]</td>
       <td>0.052 [0.051, 0.054]</td>
     </tr>
     <tr>
-      <th></th>
       <td>平衡权重 LR</td>
       <td>0.202 [0.160, 0.263]</td>
       <td>0.782 [0.751, 0.812]</td>
       <td>0.185 [0.180, 0.191]</td>
     </tr>
     <tr>
-      <th></th>
       <td>LR＋缺失指示</td>
       <td>0.227 [0.184, 0.287]</td>
       <td>0.817 [0.789, 0.844]</td>
       <td>0.051 [0.048, 0.052]</td>
     </tr>
     <tr>
-      <th></th>
       <td>RF＋缺失指示</td>
       <td>0.252 [0.203, 0.316]</td>
       <td>0.841 [0.812, 0.866]</td>
       <td>0.049 [0.047, 0.051]</td>
     </tr>
     <tr>
-      <th></th>
       <td>RF 无指示</td>
       <td>0.253 [0.206, 0.319]</td>
       <td>0.840 [0.813, 0.864]</td>
       <td>0.049 [0.048, 0.051]</td>
     </tr>
     <tr>
-      <th></th>
       <td>六特征 LR</td>
       <td>0.182 [0.142, 0.244]</td>
       <td>0.690 [0.641, 0.737]</td>
       <td>0.052 [0.050, 0.054]</td>
     </tr>
     <tr>
-      <th></th>
       <td>六特征 RF＋指示</td>
       <td>0.228 [0.176, 0.297]</td>
       <td>0.724 [0.680, 0.768]</td>
@@ -290,10 +281,9 @@
       <td>-0.0005</td>
     </tr>
   </tbody>
-</table></div><p>AUROC/AP 越高越好，Brier 越低越好；区间跨零不能声称优越。两种 RF 独立调参，差值不是严格同参数消融。</p></details><h3>患者互斥验证</h3><div class="table-wrap"><table class="dataframe data-table">
+</table></div><p>AUROC/AP 越高越好，Brier 越低越好；区间跨零不能声称优越。两种 RF 独立调参，差值不是严格同参数消融。</p></div></details><h3>患者互斥验证</h3><div class="table-wrap"><table class="dataframe data-table">
   <thead>
     <tr style="text-align: right;">
-      <th>metric</th>
       <th>模型</th>
       <th>AP</th>
       <th>AUROC</th>
@@ -302,14 +292,12 @@
   </thead>
   <tbody>
     <tr>
-      <th></th>
       <td>普通 LR</td>
       <td>0.203 [0.158, 0.270]</td>
       <td>0.786 [0.754, 0.816]</td>
       <td>0.054 [0.047, 0.061]</td>
     </tr>
     <tr>
-      <th></th>
       <td>RF＋缺失指示</td>
       <td>0.272 [0.219, 0.347]</td>
       <td>0.852 [0.826, 0.877]</td>
