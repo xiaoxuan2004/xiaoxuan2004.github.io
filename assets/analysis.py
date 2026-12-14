@@ -8,3 +8,5 @@ if __name__=="__main__":
     run()
     from full_model_explanation import run as explain
     explain()
+    from gbm_topk_analysis import run as run_feature_count
+    run_feature_count()

@@ -142,19 +142,9 @@ def run():
     # Main RF model importance, explicitly predictive rather than causal.
     m=models['RF_missing'];names=m['imputer'].get_feature_names_out(m['filter'].columns_);imp=pd.DataFrame({'feature':names,'importance':m['classifier'].feature_importances_}).sort_values('importance',ascending=False);save(imp,'RF_importance')
     imp.head(20).iloc[::-1].plot.barh(x='feature',y='importance',legend=False,figsize=(7,6),color='#147d64');plt.xlabel('随机森林不纯度重要性（有偏，仅作描述）');fig('importance')
-    f,axes=plt.subplots(1,2,figsize=(10,4),layout='constrained')
-    for n,p in pred.items():
-        if n=='Dummy':continue
-        a,b,_=roc_curve(y.iloc[te],p);axes[0].plot(a,b,label=n)
-        a,b,_=precision_recall_curve(y.iloc[te],p);axes[1].plot(b,a,label=n)
-    axes[0].set(xlabel='False positive rate',ylabel='Sensitivity');axes[1].set(xlabel='Recall',ylabel='Precision');axes[0].legend(fontsize=8);axes[1].legend(fontsize=8);fig('ROC_PR')
-    f,axes=plt.subplots(1,2,figsize=(9,4),layout='constrained')
-    from sklearn.calibration import calibration_curve
-    for n,p in pred.items():
-        if n.startswith('six') or n=='Dummy':continue
-        a,b=calibration_curve(y.iloc[te],p,n_bins=8,strategy='quantile');ax=axes[1] if n=='LR_balanced' else axes[0];ax.scatter(b,a,label=n)
-    for ax in axes:ax.plot([0,1],[0,1],'--',color='gray');ax.set(xlabel='Predicted probability',ylabel='Observed mortality');ax.legend(fontsize=8)
-    axes[0].set(xlim=(0,.4),ylim=(0,.4));fig('calibration')
+    from tools.render_model_figures import plot_roc_pr,plot_calibration
+    plot_roc_pr(y.iloc[te].to_numpy(),pred)
+    plot_calibration(y.iloc[te].to_numpy(),pred)
     pd.DataFrame({'source_row_index':te,'true_label':y.iloc[te],**{n+'_probability':p for n,p in pred.items()}}).to_csv(ROOT/'results/full_predictions_private.csv',index=False)
     (ROOT/'results/full_summary.json').write_text(json.dumps(source_audit,indent=2,default=int),encoding='utf-8')
     print('FULL COMPLETE',source_audit,flush=True)
