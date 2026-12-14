@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="PIC 衍生公开汇总数据的儿童重症院内死亡风险预测，包含完整变量主分析、六特征对照、校准和患者互斥验证。"><title>PIC 院内死亡风险预测 · 肖璇</title><link rel="stylesheet" href="../assets/project.css?v=panels-3"></head><body>
-<a class="skip" href="#main">跳到正文</a><header class="nav"><div class="wrap"><a class="brand" href="../index.html">Xuan Xiao <span style="color:var(--teal)">/ PIC</span></a><nav class="navlinks" aria-label="项目导航"><a href="#overview">研究概览</a><a href="#full-csv">完整变量主分析</a><a href="#six-feature">六特征对照</a><a href="#reproduce">研究资料</a></nav></div></header>
+<a class="skip" href="#main">跳到正文</a><header class="nav"><div class="wrap"><a class="brand" href="../index.html">Xuan Xiao <span style="color:var(--teal)">/ PIC</span></a><nav class="navlinks" aria-label="项目导航"><a href="#overview">研究概览</a><a href="#full-csv">完整变量主分析</a><a href="#feature-count">特征数量分析</a><a href="#six-feature">六特征对照</a><a href="#reproduce">研究资料</a></nav></div></header>
 <main id="main" class="wrap"><div class="hero" id="overview"><div class="hero-grid"><div><div class="eyebrow">Clinical prediction · PIC</div><h1>儿童重症患者的<br>院内死亡风险预测</h1><p class="lead">基于PIC 衍生公开汇总数据，比较完整变量与六特征模型，并评价区分度、概率校准和患者互斥验证表现。</p><p class="byline">肖璇 · 北京大学医学部医学技术研究院</p><div class="actions"><a class="button primary" href="../assets/PIC_Mortality_report.pdf" target="_blank">阅读公开报告 ↗</a><a class="button" href="#full-csv">查看主分析 ↓</a></div></div><aside class="study-note"><span class="status">Study design</span><h2>独立评价模型表现</h2><p>模型与分类阈值依据训练集交叉验证选择。测试集只作最终评价，另以患者分组划分检验重复住院的影响。</p><p class="small">单中心内部验证，预测与重要性结果均不构成临床或因果证据。</p></aside></div></div><div class="study-facts"><div><b>13,258</b><span>住院记录</span></div><div><b>12,690</b><span>患者</span></div><div><b>780</b><span>院内死亡</span></div><div><b>386</b><span>主模型输入数</span></div></div><section id="full-csv"><div class="eyebrow">2026-12-13 · Main study</div><h2>完整变量分析</h2><p>数据来源为 icu_first24hours.csv：13,258 条住院记录，1,667 列，12,690 名患者。排除 ID、时间、结局及早期死亡标识；每个训练折内过滤高缺失及常量输入。CV 按 AP 选出的模型为 <strong>RF_missing</strong>，全训练集保留 386 个输入。随机种子 42 分层 80/20 划分和训练五折 CV 保留。</p><p>记录划分共享 160 名患者；患者互斥验证共享 0 名患者。完整变量主结果见本区，下方展示六特征对照实验。</p><h3>训练集五折 CV</h3><div class="table-wrap"><table class="dataframe data-table">
   <thead>
     <tr style="text-align: right;">
@@ -339,7 +339,68 @@
       <td>1.053 [0.880, 1.225]</td>
     </tr>
   </tbody>
-</table></div><figure class="figure"><img src="../assets/full_ROC_PR.png" alt="完整变量 ROC_PR" style="width:100%;height:auto"></figure><figure class="figure"><img src="../assets/full_calibration.png" alt="完整变量 calibration" style="width:100%;height:auto"></figure><figure class="figure"><img src="../assets/full_importance.png" alt="完整变量 importance" style="width:100%;height:auto"></figure><figure class="figure"><img src="../assets/full_permutation.png" alt="完整变量 permutation" style="width:100%;height:auto"></figure><p>重要性为 RF 不纯度重要性，有变量切分点偏好，仅作描述。完整代码、训练集统计和结果 CSV 可下载核对。</p><div class="links"><a href="../assets/full_csv_analysis.py" download>完整变量代码</a><a href="../assets/PIC_Mortality_完整CSV_结果核查.ipynb" download>已运行结果核查 Notebook</a><a href="../assets/full_training_statistics.csv" download>训练集统计</a></div></section><details id="six-feature" class="disclosure experiment"><summary>六特征对照实验 · 展开方法、统计、阈值与解释</summary><div class="experiment-body"><p>从同一 CSV 中提取月龄及五项实验室特征。以下模型、校准、阈值滑块和解释图均对应六特征配置。</p><div class="study-facts"><div><b>13,258</b><span>住院记录 · 六个输入特征</span></div><div><b>780</b><span>院内死亡 · 5.88%</span></div><div><b>12,690</b><span>上游不同患者 ID</span></div><div><b>0</b><span>患者分组验证的跨集共享患者</span></div></div><aside class="finding"><strong>患者分组后，模型间差异仍有不确定性。</strong><p>记录分层划分下 RF 的排序较好，但患者分组验证中，RF−LR 的 AUROC、AP、Brier 差值区间均跨零。记录分层划分共享 160 名患者，因此不能将记录级表现直接解释为对新患者的表现。</p></aside><section id="methods"><div class="section-head"><div><div class="section-num">01 / DESIGN</div><h2>把评价与选择分开</h2></div><p>所有预测预处理在训练折内完成。全样本描述统计与探索回归明确标注，不用于选特征、调参或确定阈值。</p></div>
+</table></div><figure class="figure"><img src="../assets/full_ROC_PR.png" alt="完整变量 ROC_PR" style="width:100%;height:auto"></figure><figure class="figure"><img src="../assets/full_calibration.png" alt="完整变量 calibration" style="width:100%;height:auto"></figure><figure class="figure"><img src="../assets/full_importance.png" alt="完整变量 importance" style="width:100%;height:auto"></figure><figure class="figure"><img src="../assets/full_permutation.png" alt="完整变量 permutation" style="width:100%;height:auto"></figure><p>重要性为 RF 不纯度重要性，有变量切分点偏好，仅作描述。完整代码、训练集统计和结果 CSV 可下载核对。</p><div class="links"><a href="../assets/full_csv_analysis.py" download>完整变量代码</a><a href="../assets/PIC_Mortality_完整CSV_结果核查.ipynb" download>已运行结果核查 Notebook</a><a href="../assets/full_training_statistics.csv" download>训练集统计</a></div></section><section id="feature-count"><div class="section-head"><div><div class="section-num">FEATURE COUNT</div><h2>前 k 个特征的验证曲线</h2></div><p>GBM 在每折训练部分排序，平衡权重 LR 在对应验证部分评价。仅使用 10,606 条训练记录，测试集不参与曲线计算或 k 的选择。</p></div><p>考察 k=1–64，使用训练集五折分层交叉验证。缺失过滤、插补、排序和标准化分别在各折训练部分拟合，k 表示原始变量数，不添加缺失指示。</p><figure class="figure"><button class="zoom" data-src="../assets/full_gbm_topk_AUROC.png" aria-label="放大前 k 个特征的验证曲线"><img src="../assets/full_gbm_topk_AUROC.png" alt="GBM 折内排序后前 k 个特征的平均 AUROC 和折间标准差"></button><figcaption>实线为五折平均 AUROC，阴影为均值加减折间 SD，并非置信区间。描述性最高点 k=56，AUROC=0.771，折间 SD=0.016。</figcaption></figure><div class="table-wrap"><table class="dataframe data-table">
+  <thead>
+    <tr style="text-align: right;">
+      <th>k</th>
+      <th>AUROC 均值</th>
+      <th>AUROC 折间 SD</th>
+      <th>AP 均值</th>
+      <th>AP 折间 SD</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>1</td>
+      <td>0.663</td>
+      <td>0.018</td>
+      <td>0.157</td>
+      <td>0.013</td>
+    </tr>
+    <tr>
+      <td>4</td>
+      <td>0.675</td>
+      <td>0.023</td>
+      <td>0.164</td>
+      <td>0.014</td>
+    </tr>
+    <tr>
+      <td>8</td>
+      <td>0.710</td>
+      <td>0.018</td>
+      <td>0.170</td>
+      <td>0.015</td>
+    </tr>
+    <tr>
+      <td>16</td>
+      <td>0.750</td>
+      <td>0.015</td>
+      <td>0.181</td>
+      <td>0.024</td>
+    </tr>
+    <tr>
+      <td>32</td>
+      <td>0.763</td>
+      <td>0.018</td>
+      <td>0.184</td>
+      <td>0.016</td>
+    </tr>
+    <tr>
+      <td>56</td>
+      <td>0.771</td>
+      <td>0.016</td>
+      <td>0.181</td>
+      <td>0.020</td>
+    </tr>
+    <tr>
+      <td>64</td>
+      <td>0.768</td>
+      <td>0.015</td>
+      <td>0.181</td>
+      <td>0.020</td>
+    </tr>
+  </tbody>
+</table></div><p class="note">这是原研究流程的简化补充，GBM 深度设为 3，排序方式、预处理和 LR 实现也有差异。最高点由同一组交叉验证结果选取，具有选择乐观性，不是独立验证的最优维度；主模型与已有测试集结果保持不变。</p><div class="links"><a href="../assets/full_gbm_topk_curve.csv" download>完整曲线 CSV ↓</a><a href="../assets/full_gbm_topk_folds.csv" download>逐折指标 CSV ↓</a><a href="../assets/full_gbm_topk_rankings.csv" download>各折特征排序 CSV ↓</a><a href="../assets/gbm_topk_analysis.py" download>补充实验代码 ↓</a></div></section><details id="six-feature" class="disclosure experiment"><summary>六特征对照实验 · 展开方法、统计、阈值与解释</summary><div class="experiment-body"><p>从同一 CSV 中提取月龄及五项实验室特征。以下模型、校准、阈值滑块和解释图均对应六特征配置。</p><div class="study-facts"><div><b>13,258</b><span>住院记录 · 六个输入特征</span></div><div><b>780</b><span>院内死亡 · 5.88%</span></div><div><b>12,690</b><span>上游不同患者 ID</span></div><div><b>0</b><span>患者分组验证的跨集共享患者</span></div></div><aside class="finding"><strong>患者分组后，模型间差异仍有不确定性。</strong><p>记录分层划分下 RF 的排序较好，但患者分组验证中，RF−LR 的 AUROC、AP、Brier 差值区间均跨零。记录分层划分共享 160 名患者，因此不能将记录级表现直接解释为对新患者的表现。</p></aside><section id="methods"><div class="section-head"><div><div class="section-num">01 / DESIGN</div><h2>把评价与选择分开</h2></div><p>所有预测预处理在训练折内完成。全样本描述统计与探索回归明确标注，不用于选特征、调参或确定阈值。</p></div>
 <div class="pipeline"><article><span class="step">01</span><b>核对数据来源</b><p>数据来自作者公开的 icu_first24hours.csv；患者标识直接用于分组验证。</p></article><article><span class="step">02</span><b>保留原始主划分</b><p>seed=42，标签分层 80/20；训练集五折 CV，测试集不选模型或正式阈值。</p></article><article><span class="step">03</span><b>冻结模型与工作点</b><p>按训练 OOF 预测确定阈值；比较排序、概率误差、校准及误报漏判。</p></article><article><span class="step">04</span><b>补充更严格的验证</b><p>按患者分组，重新调参；增加等预算比较、患者聚类区间和重复嵌套 CV。</p></article></div>
 <details class="disclosure"><summary>数据来源、行序核对与时间窗口</summary><div class="inside"><p>完整 CSV 为 13,258 行 × 1,667 列；教学表为六个特征及一个结局。SHA256 一致性和逐行数值核对说明文件关系一致，不等于已经核验临床原始事件。</p><p>作者提取代码以住院入院时间 ADMITTIME 为原点，并非 ICU 入室时间。代码没有明确限制时间差非负；缺少原始事件表，无法独立重算前 24 小时窗口及早期死亡排除。患者元数据映射以两表原行序保持为前提。</p><p class="small">数据 SHA256：77bebefce09b2127a79a09c4c0fbf8346a60ab3d870ad25f8dff3a2d6025444b</p><div class="links"><a href="https://github.com/hsd1503/PIC_mortality">作者原仓库 ↗</a><a href="../assets/upstream_metadata_audit.csv" download>下载来源核对汇总</a></div></div></details>
 <details class="disclosure"><summary>训练集与测试集可比性</summary><div class="inside"><div class="table-wrap"><table class="data-table"><thead><tr><th scope="col">变量</th><th scope="col">训练均值 ± SD</th><th scope="col">测试均值 ± SD</th><th scope="col">训练 / 测试缺失率</th><th scope="col">SMD（测−训）</th></tr></thead><tbody><tr><td>age_month</td><td>29.97 ± 43.85</td><td>30.87 ± 45.04</td><td>0.5% / 0.6%</td><td>0.020</td></tr><tr><td>lab_5237_min</td><td>7.35 ± 0.12</td><td>7.35 ± 0.11</td><td>35.0% / 33.1%</td><td>0.040</td></tr><tr><td>lab_5227_min</td><td>2.23 ± 1.80</td><td>2.30 ± 1.91</td><td>35.4% / 33.6%</td><td>0.038</td></tr><tr><td>lab_5225_range</td><td>3.91 ± 5.53</td><td>3.58 ± 5.21</td><td>35.0% / 33.1%</td><td>-0.061</td></tr><tr><td>lab_5235_max</td><td>42.74 ± 14.88</td><td>42.10 ± 14.45</td><td>35.0% / 33.1%</td><td>-0.043</td></tr><tr><td>lab_5257_min</td><td>91.31 ± 55.26</td><td>92.45 ± 55.20</td><td>35.0% / 33.1%</td><td>0.020</td></tr><tr><td>死亡比例</td><td>5.88%</td><td>5.88%</td><td>0.0% / 0.0%</td><td>-0.000</td></tr></tbody></table></div><p class="note">SMD 为测试集减训练集。可比性表描述已测变量的差异；SMD 较小不能证明划分无偏，也不能消除患者重叠。</p><a href="../assets/train_test_comparability.csv" download>下载完整对照表 CSV</a></div></details>
